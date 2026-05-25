@@ -1,0 +1,1538 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1440" />
+<title>PDG Industrial — Rediseño UX/UI · Caso de estudio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Manrope:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --orange:#F18700;
+    --gray:#575756;
+    --black:#1D1D1B;
+    --white:#FFFFFF;
+    --paper:#F6F5F2;
+    --line:#E6E4DF;
+    --line-strong:#C9C6BF;
+    --mono:'JetBrains Mono', ui-monospace, monospace;
+    --display:'Manrope','Inter',sans-serif;
+    --body:'Inter','Manrope',sans-serif;
+    --maxw:1280px;
+    --gutter:80px;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--paper);
+    color:var(--black);
+    font-family:var(--body);
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    overflow-x:hidden;
+  }
+  img{display:block; max-width:100%;}
+  h1,h2,h3,h4,p{margin:0;}
+
+  /* ---------- TYPOGRAPHY ---------- */
+  .eyebrow{
+    font-family:var(--mono); font-size:13px; letter-spacing:.22em; text-transform:uppercase;
+    color:var(--gray); font-weight:500;
+  }
+  .dark .eyebrow{ color:#9a9a96; }
+  .display{ font-family:var(--display); font-weight:700; letter-spacing:-0.035em; line-height:0.95; color:var(--black); }
+  .dark .display{ color:var(--white); }
+  .h-hero{ font-size:140px; }
+  .h-1{ font-size:96px; }
+  .h-2{ font-size:64px; }
+  .h-3{ font-size:44px; }
+  .h-4{ font-size:28px; }
+  .body-l{ font-family:var(--body); font-size:22px; line-height:1.55; color:var(--gray); font-weight:400; }
+  .body-m{ font-family:var(--body); font-size:18px; line-height:1.6; color:var(--gray); font-weight:400; }
+  .body-s{ font-family:var(--body); font-size:15px; line-height:1.6; color:var(--gray); font-weight:400; }
+  .dark .body-l, .dark .body-m, .dark .body-s{ color:#b9b8b3; }
+  .orange{ color:var(--orange); }
+
+  /* ---------- LAYOUT ---------- */
+  .wrap{ max-width:var(--maxw); margin:0 auto; padding:0 var(--gutter); }
+  .full{ width:100%; }
+  section.block{ padding:160px 0; position:relative; }
+  section.block.tight{ padding:96px 0; }
+  section.block.dark{ background:var(--black); color:var(--white); }
+  section.block.white{ background:var(--white); }
+  section.block.paper{ background:var(--paper); }
+
+  /* ---------- NAV / TOP ---------- */
+  .topbar{
+    position:fixed; top:0; left:0; right:0; z-index:50;
+    display:flex; justify-content:space-between; align-items:center;
+    padding:24px var(--gutter);
+    background:rgba(246,245,242,.85);
+    backdrop-filter:blur(14px);
+    border-bottom:1px solid rgba(0,0,0,.06);
+  }
+  .topbar .left{ display:flex; gap:14px; align-items:center; font-family:var(--mono); font-size:12px; letter-spacing:.16em; text-transform:uppercase; color:var(--gray);}
+  .topbar .logo{ display:inline-flex; align-items:baseline; gap:8px; font-family:var(--display); font-weight:800; font-size:18px; letter-spacing:-0.03em; color:var(--black);}
+  .topbar .logo .bar{ width:12px; height:12px; background:var(--orange); display:inline-block;}
+  .topbar nav a{ font-family:var(--mono); font-size:12px; letter-spacing:.16em; text-transform:uppercase; color:var(--gray); text-decoration:none; margin-left:32px; transition:color .2s;}
+  .topbar nav a:hover{ color:var(--black); }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    background:var(--black); color:var(--white);
+    min-height:100vh; min-height:880px;
+    position:relative; overflow:hidden;
+    padding:160px 0 80px;
+  }
+  .hero .hero-bg{
+    position:absolute; inset:0;
+    background:url('img/cover-desktop.png') center/cover no-repeat;
+    opacity:.18;
+    filter:grayscale(20%);
+  }
+  .hero .hero-bg::after{
+    content:""; position:absolute; inset:0;
+    background:linear-gradient(180deg, rgba(29,29,27,.4) 0%, rgba(29,29,27,.7) 60%, rgba(29,29,27,1) 100%);
+  }
+  .hero .content{ position:relative; z-index:2; }
+  .hero .tag{
+    display:inline-block; padding:8px 14px;
+    background:var(--orange); color:#1D1D1B;
+    font-family:var(--mono); font-size:12px; letter-spacing:.18em; text-transform:uppercase; font-weight:600;
+  }
+  .hero h1{
+    font-family:var(--display); font-weight:700; letter-spacing:-0.04em; line-height:0.92;
+    font-size:180px; margin-top:32px; color:var(--white);
+  }
+  .hero h1 .small{ font-size:96px; color:#b9b8b3; font-weight:500; display:block; }
+  .hero .subtitle{
+    margin-top:48px; max-width:780px;
+    font-family:var(--display); font-weight:400; font-size:32px; line-height:1.25; color:#d6d4cf;
+  }
+  .hero .meta{
+    margin-top:80px;
+    display:grid; grid-template-columns:repeat(4, 1fr); gap:32px;
+    padding-top:36px; border-top:1px solid rgba(255,255,255,.12);
+  }
+  .hero .meta .k{ font-family:var(--mono); font-size:11px; letter-spacing:.2em; text-transform:uppercase; color:#9a9a96;}
+  .hero .meta .v{ font-family:var(--display); font-weight:600; font-size:20px; margin-top:10px; color:#fff; line-height:1.3;}
+  .scroll-cue{
+    position:absolute; bottom:48px; left:50%; transform:translateX(-50%);
+    font-family:var(--mono); font-size:11px; letter-spacing:.24em; text-transform:uppercase; color:#9a9a96;
+    z-index:2;
+    display:flex; flex-direction:column; align-items:center; gap:14px;
+  }
+  .scroll-cue .arrow{
+    width:1px; height:48px; background:linear-gradient(180deg, transparent, var(--orange));
+    animation:scrollPulse 2s ease-in-out infinite;
+  }
+  @keyframes scrollPulse{
+    0%,100%{ transform:translateY(0); opacity:.4;}
+    50%{ transform:translateY(8px); opacity:1;}
+  }
+
+  /* ---------- SECTION HEAD ---------- */
+  .sec-head{ display:flex; align-items:baseline; justify-content:space-between; margin-bottom:64px; }
+  .sec-num{ font-family:var(--mono); font-size:13px; letter-spacing:.2em; color:var(--orange); }
+  .sec-title{ font-family:var(--display); font-weight:700; letter-spacing:-0.035em; line-height:0.95; font-size:96px; max-width:980px; }
+  .dark .sec-title{ color:var(--white); }
+  .sec-kicker{ font-family:var(--mono); font-size:13px; letter-spacing:.22em; text-transform:uppercase; color:var(--gray); margin-bottom:18px;}
+  .dark .sec-kicker{ color:#9a9a96; }
+  .lede{ font-family:var(--display); font-weight:400; font-size:32px; line-height:1.25; max-width:880px; color:var(--black);}
+  .dark .lede{ color:#d6d4cf; }
+
+  /* ---------- CHAPTER COVER ---------- */
+  .chapter{ padding:200px 0; background:var(--black); color:var(--white); }
+  .chapter .ch-num{ font-family:var(--display); font-weight:500; font-size:280px; line-height:0.85; color:var(--orange); letter-spacing:-0.04em;}
+  .chapter .ch-eyebrow{ font-family:var(--mono); font-size:13px; letter-spacing:.24em; text-transform:uppercase; color:#9a9a96; margin-top:32px;}
+  .chapter .ch-title{ font-family:var(--display); font-weight:700; font-size:120px; letter-spacing:-0.04em; line-height:1; color:var(--white); margin-top:24px;}
+  .chapter .ch-lede{ margin-top:48px; max-width:780px; font-family:var(--display); font-weight:400; font-size:28px; line-height:1.3; color:#d6d4cf;}
+  .chapter .ch-items{ margin-top:80px; display:grid; grid-template-columns:repeat(5,1fr); gap:24px; padding-top:40px; border-top:1px solid rgba(255,255,255,.12);}
+  .chapter .ch-items .it .n{ font-family:var(--mono); font-size:13px; letter-spacing:.18em; color:var(--orange);}
+  .chapter .ch-items .it .t{ font-family:var(--display); font-weight:600; font-size:18px; margin-top:8px; line-height:1.25; color:#fff;}
+
+  /* ---------- CARDS ---------- */
+  .card{ background:var(--white); border:1px solid var(--line); padding:40px; }
+  .card.paper{ background:var(--paper); border:none; }
+  .card.dark{ background:#161614; border-color:#2a2a28; color:#fff;}
+  .kicker{ font-family:var(--mono); font-size:12px; letter-spacing:.18em; text-transform:uppercase; color:var(--orange); margin-bottom:18px; display:block;}
+  .chip{ display:inline-flex; align-items:center; gap:10px; padding:8px 14px; border:1px solid var(--line-strong); border-radius:999px; font-family:var(--mono); font-size:13px; letter-spacing:.06em; text-transform:uppercase; color:var(--gray);}
+  .chip.orange{ background:var(--orange); border-color:var(--orange); color:#1D1D1B;}
+  .chip.dark{ background:var(--black); color:#fff; border-color:var(--black);}
+  .tag{ display:inline-block; padding:6px 12px; background:var(--orange); color:#1D1D1B; font-family:var(--mono); font-size:12px; letter-spacing:.18em; text-transform:uppercase; font-weight:600;}
+
+  /* ---------- IMAGE FRAMES ---------- */
+  .frame{ border:1px solid var(--line); overflow:hidden; background:#0a0a0a; position:relative; }
+  .frame img{ width:100%; height:100%; object-fit:cover; display:block;}
+  .frame.contain{ background:#fff; }
+  .frame.contain img{ object-fit:contain; }
+  .frame .label{ position:absolute; top:14px; left:14px; font-family:var(--mono); font-size:11px; letter-spacing:.16em; color:var(--gray); background:rgba(255,255,255,.85); padding:4px 8px; border:1px solid var(--line); z-index:2;}
+  .browserbar{ height:36px; background:#f3f2ee; border-bottom:1px solid var(--line); display:flex; align-items:center; padding:0 14px; gap:8px;}
+  .browserbar .d{ width:10px; height:10px; border-radius:50%; background:#d8d6d0;}
+  .browserbar .url{ margin-left:14px; font-family:var(--mono); font-size:11px; color:var(--gray);}
+
+  /* ---------- BIG QUOTE ---------- */
+  .pullquote{
+    background:var(--black); color:var(--white);
+    padding:140px var(--gutter);
+    text-align:center;
+    position:relative; overflow:hidden;
+  }
+  .pullquote::before{
+    content:"\201C"; position:absolute; top:30px; left:50%; transform:translateX(-50%);
+    font-family:var(--display); font-weight:700; font-size:280px; color:var(--orange); opacity:.35; line-height:1;
+  }
+  .pullquote .q{
+    position:relative; z-index:1;
+    font-family:var(--display); font-weight:500; font-size:64px; letter-spacing:-0.02em; line-height:1.1;
+    max-width:1100px; margin:0 auto;
+  }
+  .pullquote .attribution{
+    margin-top:48px; font-family:var(--mono); font-size:13px; letter-spacing:.22em; text-transform:uppercase; color:#9a9a96;
+  }
+  .pullquote .q .o{ color:var(--orange); }
+
+  /* ---------- KPI ---------- */
+  .kpi-grid{ display:grid; grid-template-columns:repeat(4, 1fr); gap:48px; }
+  .kpi{ padding-top:32px; border-top:2px solid var(--black);}
+  .dark .kpi{ border-top-color:var(--white);}
+  .kpi .v{ font-family:var(--display); font-weight:700; font-size:128px; letter-spacing:-0.05em; line-height:0.9; color:var(--black);}
+  .dark .kpi .v{ color:var(--white); }
+  .kpi .v .pct{ color:var(--orange); }
+  .kpi .l{ margin-top:18px; font-family:var(--body); font-size:18px; color:var(--gray); line-height:1.4; max-width:280px;}
+  .dark .kpi .l{ color:#b9b8b3; }
+
+  /* ---------- DEVICE FRAMES ---------- */
+  .device-desktop{ background:#0a0a0a; border:1px solid var(--line); border-radius:12px; overflow:hidden; box-shadow:0 30px 80px rgba(0,0,0,.10);}
+  .device-mobile{ background:#0a0a0a; border:8px solid #1D1D1B; border-radius:42px; overflow:hidden; box-shadow:0 30px 80px rgba(0,0,0,.18); position:relative; max-width:340px; margin:0 auto;}
+  .device-mobile .notch{ position:absolute; top:10px; left:50%; transform:translateX(-50%); width:80px; height:18px; background:#1D1D1B; border-radius:0 0 14px 14px; z-index:3;}
+  .device-mobile img{ display:block; width:100%; height:auto;}
+
+  /* ---------- FOOTNOTE BAR ---------- */
+  .strip{
+    background:var(--orange); color:#1D1D1B;
+    padding:24px 0; overflow:hidden;
+  }
+  .strip .marquee{
+    display:flex; gap:48px;
+    font-family:var(--mono); font-size:14px; letter-spacing:.22em; text-transform:uppercase; font-weight:600;
+    white-space:nowrap;
+    animation:marquee 36s linear infinite;
+  }
+  .strip .marquee span{ display:flex; align-items:center; gap:48px;}
+  .strip .marquee .dot{ width:6px; height:6px; background:#1D1D1B; border-radius:50%;}
+  @keyframes marquee{ from{ transform:translateX(0);} to{ transform:translateX(-50%);}}
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    background:var(--black); color:#9a9a96;
+    padding:96px 0 48px;
+  }
+  footer h3{ font-family:var(--display); font-weight:700; font-size:72px; line-height:1; color:#fff; letter-spacing:-0.03em;}
+  footer .signoff{ margin-top:24px; font-family:var(--display); font-weight:400; font-size:24px; color:#d6d4cf; max-width:760px;}
+  footer .meta{ display:grid; grid-template-columns:repeat(4,1fr); gap:32px; margin-top:80px; padding-top:36px; border-top:1px solid rgba(255,255,255,.12);}
+  footer .meta .k{ font-family:var(--mono); font-size:11px; letter-spacing:.2em; text-transform:uppercase; color:#9a9a96;}
+  footer .meta .v{ font-family:var(--display); font-weight:600; font-size:20px; color:#fff; margin-top:10px;}
+  footer .legal{ margin-top:80px; padding-top:24px; border-top:1px solid rgba(255,255,255,.08); display:flex; justify-content:space-between; align-items:center; font-family:var(--mono); font-size:11px; letter-spacing:.18em; text-transform:uppercase;}
+
+  /* ---------- HELPERS ---------- */
+  .rule{ height:1px; background:var(--line); }
+  .dark .rule{ background:#2a2a28; }
+  .marker{ display:inline-block; width:32px; height:4px; background:var(--orange); }
+
+  .grid-2{ display:grid; grid-template-columns:1fr 1fr; gap:48px; }
+  .grid-3{ display:grid; grid-template-columns:repeat(3,1fr); gap:32px; }
+  .grid-4{ display:grid; grid-template-columns:repeat(4,1fr); gap:24px; }
+
+  .nl{ font-family:var(--mono); font-size:12px; letter-spacing:.18em; text-transform:uppercase; color:var(--gray);}
+  .dark .nl{ color:#9a9a96;}
+
+  /* Highlight strip for big numbers */
+  .stat-row{ display:flex; flex-wrap:wrap; gap:0; border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+  .stat-row .stat{ flex:1; padding:32px 36px; border-right:1px solid var(--line);}
+  .stat-row .stat:last-child{ border-right:none;}
+  .stat .n{ font-family:var(--display); font-weight:700; font-size:72px; line-height:1; color:var(--orange); letter-spacing:-0.04em;}
+  .stat .t{ margin-top:14px; font-family:var(--body); font-size:15px; color:var(--gray);}
+
+</style>
+</head>
+<body>
+
+<!-- =========================================================
+     TOPBAR
+     ========================================================= -->
+<header class="topbar">
+  <div class="left">
+    <span class="logo"><span class="bar"></span>PDG<span style="color:var(--orange);">.</span></span>
+    <span style="opacity:.5;">·</span>
+    <span>Caso de estudio UX/UI · 2026</span>
+  </div>
+  <nav>
+    <a href="#contexto">Contexto</a>
+    <a href="#research">Research</a>
+    <a href="#design">Diseño</a>
+    <a href="#mockups">Mockups</a>
+    <a href="#sintesis">Reflexión</a>
+  </nav>
+</header>
+
+
+<!-- =========================================================
+     HERO
+     ========================================================= -->
+<section class="hero" data-screen-label="01 Hero">
+  <div class="wrap content">
+    <span class="tag">Proyecto Final · UX/UI · 2026</span>
+    <h1>
+      <span class="small">PDG Industrial.</span>
+      Rediseño UX/UI<br/>
+      orientado a la<br/>
+      <span style="color:var(--orange);">conversión.</span>
+    </h1>
+    <p class="subtitle">
+      De una web informativa a una herramienta digital estratégica para una empresa argentina
+      de materiales eléctricos y tableros industriales personalizados.
+    </p>
+    <div class="meta">
+      <div><div class="k">Diseñador</div><div class="v">Fabrizio Graziano<br/>Cardozo</div></div>
+      <div><div class="k">Rol</div><div class="v">UX/UI<br/>End-to-end</div></div>
+      <div><div class="k">Año</div><div class="v">2026<br/>Proyecto final</div></div>
+      <div><div class="k">Industria</div><div class="v">Eléctrica industrial<br/>Córdoba, AR</div></div>
+    </div>
+  </div>
+  <div class="scroll-cue">
+    <span>Scroll</span>
+    <span class="arrow"></span>
+  </div>
+</section>
+
+<!-- Marquee strip -->
+<div class="strip">
+  <div class="marquee">
+    <span><span>Tableros industriales</span><span class="dot"></span><span>Materiales eléctricos</span><span class="dot"></span><span>Córdoba · Argentina</span><span class="dot"></span><span>Caso UX/UI 2026</span><span class="dot"></span><span>Fabrizio Graziano Cardozo</span><span class="dot"></span></span>
+    <span><span>Tableros industriales</span><span class="dot"></span><span>Materiales eléctricos</span><span class="dot"></span><span>Córdoba · Argentina</span><span class="dot"></span><span>Caso UX/UI 2026</span><span class="dot"></span><span>Fabrizio Graziano Cardozo</span><span class="dot"></span></span>
+  </div>
+</div>
+
+
+<!-- =========================================================
+     INTRO + OVERVIEW
+     ========================================================= -->
+<section class="block paper" data-screen-label="02 Overview">
+  <div class="wrap">
+    <div style="display:grid; grid-template-columns:1fr 1.6fr; gap:80px; align-items:start;">
+      <div>
+        <div class="sec-num">00 · Overview</div>
+        <span class="marker" style="margin-top:24px;"></span>
+      </div>
+      <div>
+        <p class="display h-2" style="line-height:1.05;">
+          PDG Industrial es una empresa argentina con <span class="orange">dos décadas</span> energizando proyectos.
+          Su web no lo reflejaba.
+        </p>
+        <p class="body-l" style="margin-top:36px; max-width:780px;">
+          Este caso documenta el rediseño completo de su sitio: investigación, arquitectura, flujos,
+          wireframes, mockups y prototipo navegable. El objetivo: convertir visitas en consultas reales
+          de tableros y materiales, sin sacrificar la confianza técnica que diferencia a la marca.
+        </p>
+
+        <div class="stat-row" style="margin-top:64px;">
+          <div class="stat"><div class="n">21</div><div class="t">secciones diseñadas<br/>desktop + mobile</div></div>
+          <div class="stat"><div class="n">9</div><div class="t">métodos UX aplicados<br/>en el proceso</div></div>
+          <div class="stat"><div class="n">2</div><div class="t">personas modeladas<br/>y validadas</div></div>
+          <div class="stat"><div class="n">4</div><div class="t">KPIs proyectados<br/>post-lanzamiento</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- =========================================================
+     CHAPTER 1 — REPORTE UX
+     ========================================================= -->
+<section class="chapter" data-screen-label="03 Chapter 01 — Reporte UX" id="contexto">
+  <div class="wrap">
+    <div style="display:grid; grid-template-columns:1fr 1.4fr; gap:120px; align-items:end;">
+      <div>
+        <div class="ch-num">01</div>
+        <div class="ch-eyebrow">Capítulo uno</div>
+        <div class="ch-title">Reporte UX.</div>
+      </div>
+      <div>
+        <div class="ch-lede">
+          Investigación, evidencia y razonamiento detrás de cada decisión de diseño —
+          el <span class="orange">núcleo estratégico</span> del rediseño.
+        </div>
+        <div class="ch-items">
+          <div class="it"><div class="n">01</div><div class="t">Contexto y problema</div></div>
+          <div class="it"><div class="n">02</div><div class="t">Proceso de investigación</div></div>
+          <div class="it"><div class="n">03</div><div class="t">Insights y evidencia</div></div>
+          <div class="it"><div class="n">04</div><div class="t">Decisiones de diseño</div></div>
+          <div class="it"><div class="n">05</div><div class="t">Impacto y próximos pasos</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- =========================================================
+     CONTEXT & PROBLEM
+     ========================================================= -->
+<section class="block white" data-screen-label="04 Contexto y problema">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-num">01 / Contexto</div>
+        <h2 class="sec-title" style="margin-top:18px;">Una web que <span class="orange">no convertía</span>.</h2>
+      </div>
+      <div class="nl" style="text-align:right; max-width:280px;">Punto de partida del proyecto</div>
+    </div>
+
+    <p class="lede">
+      El sitio de PDG Industrial era una página informativa con estructura plana, jerarquía visual escasa
+      y un camino confuso para llegar a una consulta real.
+    </p>
+
+    <!-- captures -->
+    <div class="grid-2" style="margin-top:80px;">
+      <div class="frame" style="aspect-ratio:16/10;">
+        <span class="label">CAPTURA — HOME ORIGINAL</span>
+        <img src="img/original-home-2.png" alt="Sitio original — Home"/>
+      </div>
+      <div class="frame" style="aspect-ratio:16/10;">
+        <span class="label">CAPTURA — INTERIOR</span>
+        <img src="img/original-catalogo.png" alt="Sitio original — Catálogo"/>
+      </div>
+    </div>
+
+    <!-- pain points -->
+    <div style="margin-top:120px; display:grid; grid-template-columns:1fr 1.4fr; gap:80px; align-items:start;">
+      <div>
+        <span class="tag">Problemas UX detectados</span>
+        <h3 class="display h-3" style="margin-top:32px; line-height:1.05;">
+          Cinco fricciones identificadas en el flujo principal.
+        </h3>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:24px;">
+        <div style="display:flex; gap:24px; padding-bottom:24px; border-bottom:1px solid var(--line);">
+          <div class="display" style="font-size:36px; color:var(--orange); min-width:60px;">01</div>
+          <div>
+            <div class="display h-4">Sin flujo claro hacia la consulta</div>
+            <p class="body-m" style="margin-top:8px;">La conversión principal —contactar— quedaba diluida entre contenido informativo.</p>
+          </div>
+        </div>
+        <div style="display:flex; gap:24px; padding-bottom:24px; border-bottom:1px solid var(--line);">
+          <div class="display" style="font-size:36px; color:var(--orange); min-width:60px;">02</div>
+          <div>
+            <div class="display h-4">Navegación poco orientada a tareas</div>
+            <p class="body-m" style="margin-top:8px;">El menú reflejaba la estructura interna de la empresa, no las necesidades del usuario.</p>
+          </div>
+        </div>
+        <div style="display:flex; gap:24px; padding-bottom:24px; border-bottom:1px solid var(--line);">
+          <div class="display" style="font-size:36px; color:var(--orange); min-width:60px;">03</div>
+          <div>
+            <div class="display h-4">Información técnica desorganizada</div>
+            <p class="body-m" style="margin-top:8px;">Fichas extensas, sin jerarquía y mezcladas con material institucional.</p>
+          </div>
+        </div>
+        <div style="display:flex; gap:24px; padding-bottom:24px; border-bottom:1px solid var(--line);">
+          <div class="display" style="font-size:36px; color:var(--orange); min-width:60px;">04</div>
+          <div>
+            <div class="display h-4">CTAs con baja visibilidad</div>
+            <p class="body-m" style="margin-top:8px;">Botones genéricos, sin contraste ni intención comunicativa.</p>
+          </div>
+        </div>
+        <div style="display:flex; gap:24px;">
+          <div class="display" style="font-size:36px; color:var(--orange); min-width:60px;">05</div>
+          <div>
+            <div class="display h-4">WhatsApp sin integración estratégica</div>
+            <p class="body-m" style="margin-top:8px;">Aparecía como botón flotante aislado, sin contexto comercial.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- users + objectives -->
+    <div class="grid-2" style="margin-top:120px; gap:32px;">
+      <div class="card paper">
+        <span class="kicker">Usuarios afectados</span>
+        <div class="display h-4" style="margin-top:14px; line-height:1.2;">Electricistas técnicos<br/><span style="color:var(--gray);">y</span> clientes no técnicos</div>
+        <p class="body-m" style="margin-top:18px;">Dos perfiles con expectativas opuestas que compartían el mismo embudo de contacto.</p>
+      </div>
+      <div class="card paper">
+        <span class="kicker">Objetivos del rediseño</span>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px 30px; margin-top:14px;">
+          <div class="display h-4">→ Mejorar usabilidad</div>
+          <div class="display h-4">→ Facilitar contacto</div>
+          <div class="display h-4">→ Aumentar consultas</div>
+          <div class="display h-4">→ Mejorar claridad</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- =========================================================
+     RESEARCH PROCESS
+     ========================================================= -->
+<section class="block paper" data-screen-label="05 Proceso de investigación" id="research">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-num">02 / Investigación</div>
+        <h2 class="sec-title" style="margin-top:18px;">Una mirada <span class="orange">mixta</span> al problema.</h2>
+      </div>
+      <div class="nl" style="text-align:right; max-width:280px;">Métodos, fuentes y hallazgos</div>
+    </div>
+
+    <p class="lede">
+      Cinco etapas conectadas: del análisis del sitio actual a la síntesis de necesidades.
+      Cada método aportó evidencia que sostiene una decisión de diseño concreta.
+    </p>
+
+    <!-- Timeline -->
+    <div style="margin-top:96px; position:relative;">
+      <div style="position:absolute; top:30px; left:0; right:0; height:1px; background:var(--line-strong);"></div>
+      <div style="display:grid; grid-template-columns:repeat(5,1fr); gap:0; position:relative;">
+        <div style="padding-right:24px;">
+          <div style="width:60px; height:60px; background:#fff; border:1px solid var(--line-strong); display:flex; align-items:center; justify-content:center; font-family:var(--mono); font-weight:500; font-size:18px;">01</div>
+          <div class="eyebrow" style="margin-top:20px;">Descubrir</div>
+          <div class="display h-4" style="margin-top:10px;">Análisis del sitio actual</div>
+          <p class="body-s" style="margin-top:10px;">Auditoría heurística y benchmarking del rubro industrial.</p>
+        </div>
+        <div style="padding-right:24px;">
+          <div style="width:60px; height:60px; background:#fff; border:1px solid var(--line-strong); display:flex; align-items:center; justify-content:center; font-family:var(--mono); font-weight:500; font-size:18px;">02</div>
+          <div class="eyebrow" style="margin-top:20px;">Empatizar</div>
+          <div class="display h-4" style="margin-top:10px;">Personas y Journey Maps</div>
+          <p class="body-s" style="margin-top:10px;">Modelado de dos perfiles clave y sus recorridos completos.</p>
+        </div>
+        <div style="padding-right:24px;">
+          <div style="width:60px; height:60px; background:var(--orange); display:flex; align-items:center; justify-content:center; font-family:var(--mono); font-weight:500; font-size:18px; color:#1D1D1B;">03</div>
+          <div class="eyebrow" style="margin-top:20px; color:var(--orange);">Estructurar</div>
+          <div class="display h-4" style="margin-top:10px;">Card Sorting y Dendrograma</div>
+          <p class="body-s" style="margin-top:10px;">Validación colaborativa de categorías y arquitectura.</p>
+        </div>
+        <div style="padding-right:24px;">
+          <div style="width:60px; height:60px; background:#fff; border:1px solid var(--line-strong); display:flex; align-items:center; justify-content:center; font-family:var(--mono); font-weight:500; font-size:18px;">04</div>
+          <div class="eyebrow" style="margin-top:20px;">Definir</div>
+          <div class="display h-4" style="margin-top:10px;">Lean UX Canvas</div>
+          <p class="body-s" style="margin-top:10px;">Hipótesis, supuestos críticos y outcomes medibles.</p>
+        </div>
+        <div>
+          <div style="width:60px; height:60px; background:#fff; border:1px solid var(--line-strong); display:flex; align-items:center; justify-content:center; font-family:var(--mono); font-weight:500; font-size:18px;">05</div>
+          <div class="eyebrow" style="margin-top:20px;">Sintetizar</div>
+          <div class="display h-4" style="margin-top:10px;">Mapeo de necesidades</div>
+          <p class="body-s" style="margin-top:10px;">Cruce de pain points, objetivos y oportunidades.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- sources + findings -->
+    <div class="grid-2" style="margin-top:96px;">
+      <div class="card">
+        <span class="kicker">Fuentes analizadas</span>
+        <div style="display:flex; flex-direction:column; gap:14px; margin-top:18px;">
+          <div class="body-m" style="color:var(--black);"><strong>Sitio actual</strong> — auditoría heurística completa.</div>
+          <div class="body-m" style="color:var(--black);"><strong>Información del negocio</strong> — entrevistas y briefs internos.</div>
+          <div class="body-m" style="color:var(--black);"><strong>Necesidades de usuarios</strong> — observación y benchmarking.</div>
+          <div class="body-m" style="color:var(--black);"><strong>Competencia</strong> — 6 sitios del rubro industrial argentino.</div>
+        </div>
+      </div>
+      <div class="card dark">
+        <span class="kicker" style="color:var(--orange);">Hallazgos clave</span>
+        <div style="display:flex; flex-direction:column; gap:18px; margin-top:18px;">
+          <div class="body-m" style="color:#e6e4de;">Los técnicos priorizan <strong style="color:#fff;">velocidad y precisión</strong>.</div>
+          <div class="body-m" style="color:#e6e4de;">Los no técnicos necesitan <strong style="color:#fff;">claridad y confianza</strong>.</div>
+          <div class="body-m" style="color:#e6e4de;">El mayor punto de fricción ocurre <strong style="color:var(--orange);">al momento del contacto</strong>.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- =========================================================
+     INSIGHT BIG QUOTE
+     ========================================================= -->
+<section class="pullquote" data-screen-label="06 Insight principal">
+  <div class="q">
+    El usuario técnico busca <span class="o">eficiencia</span>,
+    mientras que el usuario no técnico necesita <span class="o">guía y confianza</span>.
+  </div>
+  <div class="attribution">Insight principal · Síntesis de research</div>
+</section>
+
+
+<!-- =========================================================
+     EVIDENCE + PAIN POINTS
+     ========================================================= -->
+<section class="block white" data-screen-label="07 Evidencia y pain points">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-num">03 / Evidencia</div>
+        <h2 class="sec-title" style="margin-top:18px;">Datos que <span class="orange">sostienen</span> el insight.</h2>
+      </div>
+    </div>
+
+    <div style="display:grid; grid-template-columns:1.1fr 1fr; gap:80px;">
+      <!-- pain points bars -->
+      <div>
+        <span class="tag">Pain points cruzados</span>
+        <h3 class="display h-3" style="margin-top:24px; line-height:1.1;">Dónde los usuarios se traban más.</h3>
+        <div style="margin-top:48px; display:flex; flex-direction:column; gap:36px;">
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:baseline;">
+              <div class="display h-4">Encontrar el producto correcto</div>
+              <div class="display" style="font-size:28px; color:var(--orange);">87%</div>
+            </div>
+            <div style="height:8px; background:#e6e4df; border-radius:4px; margin-top:14px; position:relative; overflow:hidden;"><div style="position:absolute; left:0; top:0; bottom:0; width:87%; background:var(--orange);"></div></div>
+          </div>
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:baseline;">
+              <div class="display h-4">Contactar para presupuesto</div>
+              <div class="display" style="font-size:28px; color:var(--orange);">74%</div>
+            </div>
+            <div style="height:8px; background:#e6e4df; border-radius:4px; margin-top:14px; position:relative; overflow:hidden;"><div style="position:absolute; left:0; top:0; bottom:0; width:74%; background:var(--orange);"></div></div>
+          </div>
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:baseline;">
+              <div class="display h-4">Entender la oferta industrial</div>
+              <div class="display" style="font-size:28px; color:var(--orange);">61%</div>
+            </div>
+            <div style="height:8px; background:#e6e4df; border-radius:4px; margin-top:14px; position:relative; overflow:hidden;"><div style="position:absolute; left:0; top:0; bottom:0; width:61%; background:var(--orange);"></div></div>
+          </div>
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:baseline;">
+              <div class="display h-4">Confianza en la empresa</div>
+              <div class="display" style="font-size:28px; color:var(--orange);">52%</div>
+            </div>
+            <div style="height:8px; background:#e6e4df; border-radius:4px; margin-top:14px; position:relative; overflow:hidden;"><div style="position:absolute; left:0; top:0; bottom:0; width:52%; background:var(--orange);"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- framework -->
+      <div class="card dark" style="padding:48px;">
+        <span class="kicker" style="color:var(--orange);">Marco de interpretación</span>
+        <div style="margin-top:24px;">
+          <div class="display h-3" style="color:#fff;">JTBD</div>
+          <p class="body-m" style="color:#b9b8b3; margin-top:10px;">Definir qué "trabajo" intenta resolver cada usuario al entrar al sitio.</p>
+        </div>
+        <div class="rule" style="margin:36px 0;"></div>
+        <div>
+          <div class="display h-3" style="color:#fff;">10 Heurísticas de Nielsen</div>
+          <p class="body-m" style="color:#b9b8b3; margin-top:10px;">Evaluación de visibilidad, control, prevención de errores y consistencia.</p>
+        </div>
+        <div class="rule" style="margin:36px 0;"></div>
+        <div>
+          <div class="eyebrow">Conclusión transversal</div>
+          <p class="display h-4" style="margin-top:14px; color:#fff;">El sitio resolvía el "qué somos", pero no el "qué hago ahora".</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- =========================================================
+     DESIGN DECISIONS
+     ========================================================= -->
+<section class="block paper" data-screen-label="08 Decisiones de diseño">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-num">04 / Decisiones</div>
+        <h2 class="sec-title" style="margin-top:18px;">Qué decidimos y <span class="orange">por qué</span>.</h2>
+      </div>
+    </div>
+
+    <p class="lede">
+      Cinco decisiones estructurales que reordenan el sitio en torno a un único objetivo: convertir
+      visitas en consultas. Cada una se justifica con evidencia de research y un trade-off claro.
+    </p>
+
+    <div class="grid-3" style="margin-top:96px;">
+      <div class="card">
+        <span class="kicker">Decisión 01</span>
+        <div class="display h-3">Separar servicios y productos.</div>
+        <p class="body-m" style="margin-top:18px;">Dos rutas conceptuales distintas para dos intenciones distintas.</p>
+      </div>
+      <div class="card">
+        <span class="kicker">Decisión 02</span>
+        <div class="display h-3">WhatsApp como CTA estratégico.</div>
+        <p class="body-m" style="margin-top:18px;">Contextualizado en hero, fichas y formularios, no como botón flotante aislado.</p>
+      </div>
+      <div class="card">
+        <span class="kicker">Decisión 03</span>
+        <div class="display h-3">CTAs persistentes.</div>
+        <p class="body-m" style="margin-top:18px;">Acción primaria visible en cada sección con jerarquía cromática consistente.</p>
+      </div>
+      <div class="card">
+        <span class="kicker">Decisión 04</span>
+        <div class="display h-3">Simplificar lenguaje técnico.</div>
+        <p class="body-m" style="margin-top:18px;">Tarjetas con jerarquía, glosario contextual y microcopy guiando la consulta.</p>
+      </div>
+      <div class="card">
+        <span class="kicker">Decisión 05</span>
+        <div class="display h-3">Reestructurar el menú principal.</div>
+        <p class="body-m" style="margin-top:18px;">Validado con card sorting cerrado; categorías nombradas según los usuarios.</p>
+      </div>
+      <div class="card dark" style="padding:40px;">
+        <span class="kicker" style="color:var(--orange);">Trade-off</span>
+        <div class="display h-3" style="color:#fff;">Se descartó el e-commerce.</div>
+        <p class="body-m" style="color:#b9b8b3; margin-top:18px;">Para priorizar la <span style="color:var(--orange);">conversión por consulta</span>, el verdadero núcleo del negocio.</p>
+      </div>
+    </div>
+
+    <!-- before / after menu -->
+    <div style="margin-top:120px;">
+      <span class="tag">Before / After</span>
+      <h3 class="display h-3" style="margin-top:24px; line-height:1.1;">El header, reordenado en torno al usuario.</h3>
+      <div style="display:grid; grid-template-columns:1fr auto 1fr; gap:32px; align-items:stretch; margin-top:48px;">
+        <div class="frame contain" style="aspect-ratio:8/1; background:#0a0a0a;">
+          <span class="label">ANTES</span>
+          <img src="img/menu-antes-2.png" alt="Menú original"/>
+        </div>
+        <div style="display:flex; align-items:center; justify-content:center; font-family:var(--display); color:var(--orange); font-size:48px; font-weight:700;">→</div>
+        <div class="frame contain" style="aspect-ratio:8/1; background:#0a0a0a;">
+          <span class="label">DESPUÉS</span>
+          <img src="img/menu-despues.png" alt="Menú rediseñado"/>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- =========================================================
+     IMPACT — KPIs
+     ========================================================= -->
+<section class="block dark" data-screen-label="09 Impacto y métricas">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-num">05 / Impacto</div>
+        <h2 class="sec-title" style="margin-top:18px; color:#fff;">Métricas <span class="orange">proyectadas</span>.</h2>
+      </div>
+      <div class="nl" style="text-align:right; max-width:280px; color:#9a9a96;">Hipótesis de impacto cuantificadas post-lanzamiento</div>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi"><div class="v"><span class="pct">+30%</span></div><div class="l">Clics en WhatsApp como CTA primario.</div></div>
+      <div class="kpi"><div class="v"><span class="pct">−40%</span></div><div class="l">Tiempo de búsqueda hasta encontrar un producto.</div></div>
+      <div class="kpi"><div class="v"><span class="pct">+25%</span></div><div class="l">Consultas sobre tableros industriales personalizados.</div></div>
+      <div class="kpi"><div class="v"><span class="pct">+20%</span></div><div class="l">Interacción con fichas de productos.</div></div>
+    </div>
+
+    <div style="margin-top:96px; display:grid; grid-template-columns:1fr 1fr; gap:48px;">
+      <div class="card dark" style="background:#161614;">
+        <span class="kicker" style="color:var(--orange);">Riesgos y limitaciones</span>
+        <div style="display:flex; flex-direction:column; gap:18px; margin-top:18px;">
+          <div><div class="display h-4" style="color:#fff;">Muestra reducida</div><p class="body-m" style="color:#b9b8b3; margin-top:6px;">Card sorting cerrado con pocos participantes; requiere réplica.</p></div>
+          <div><div class="display h-4" style="color:#fff;">Métricas simuladas</div><p class="body-m" style="color:#b9b8b3; margin-top:6px;">No hay tracking en el sitio actual; los KPIs son hipótesis fundamentadas.</p></div>
+        </div>
+      </div>
+      <div class="card" style="background:var(--orange); border:none; color:#1D1D1B;">
+        <span class="kicker" style="color:#1D1D1B;">Próximas mejoras</span>
+        <div style="display:flex; flex-direction:column; gap:14px; margin-top:18px;">
+          <div class="display h-4">→ Estrategia SEO técnica y de contenido.</div>
+          <div class="display h-4">→ Integración de métricas reales (GA4 + Hotjar).</div>
+          <div class="display h-4">→ Nuevas iteraciones según comportamiento.</div>
+          <div class="display h-4">→ Filtros avanzados en catálogo.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- =========================================================
+     CHAPTER 2 — DISEÑO Y PROTOTIPOS
+     ========================================================= -->
+<section class="chapter" data-screen-label="10 Chapter 02 — Diseño y prototipos" id="design">
+  <div class="wrap">
+    <div style="display:grid; grid-template-columns:1fr 1.4fr; gap:120px; align-items:end;">
+      <div>
+        <div class="ch-num">02</div>
+        <div class="ch-eyebrow">Capítulo dos</div>
+        <div class="ch-title">Diseño<br/>y prototipos.</div>
+      </div>
+      <div>
+        <div class="ch-lede">
+          Del insight a la pantalla: personas, flujos, arquitectura, wireframes y mockups
+          <span class="orange">organizados con jerarquía y accesibilidad</span>.
+        </div>
+        <div class="ch-items">
+          <div class="it"><div class="n">06</div><div class="t">User Personas</div></div>
+          <div class="it"><div class="n">07</div><div class="t">Journey Maps</div></div>
+          <div class="it"><div class="n">08</div><div class="t">Mapeo de necesidades</div></div>
+          <div class="it"><div class="n">09</div><div class="t">Arquitectura de información</div></div>
+          <div class="it"><div class="n">10</div><div class="t">User Flows</div></div>
+          <div class="it"><div class="n">11</div><div class="t">Wireframes</div></div>
+          <div class="it"><div class="n">12</div><div class="t">Evolución del diseño</div></div>
+          <div class="it"><div class="n">13</div><div class="t">Mockups finales</div></div>
+          <div class="it"><div class="n">14</div><div class="t">Accesibilidad</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- =========================================================
+     PERSONAS
+     ========================================================= -->
+<section class="block white" data-screen-label="11 User Personas">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-num">06 / Personas</div>
+        <h2 class="sec-title" style="margin-top:18px;">Dos perfiles, dos <span class="orange">lógicas</span>.</h2>
+      </div>
+    </div>
+
+    <p class="lede">
+      Modelar la distancia técnica entre quién decide y quién instala fue clave para diseñar
+      una navegación que funcionara para ambos sin dejar a ninguno afuera.
+    </p>
+
+    <div class="grid-2" style="margin-top:80px;">
+      <!-- Martín -->
+      <div class="card" style="padding:48px;">
+        <div style="display:flex; gap:28px; align-items:center;">
+          <div style="width:120px; height:120px; border-radius:50%; flex-shrink:0; overflow:hidden;">
+            <svg viewBox="0 0 100 100" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="50" cy="50" r="50" fill="#F18700"/>
+              <circle cx="50" cy="40" r="14" fill="#1D1D1B"/>
+              <path d="M22 92 Q22 64 50 64 Q78 64 78 92 Z" fill="#1D1D1B"/>
+              <rect x="40" y="20" width="20" height="8" rx="2" fill="#1D1D1B"/>
+              <rect x="34" y="24" width="32" height="4" fill="#1D1D1B"/>
+            </svg>
+          </div>
+          <div>
+            <span class="tag">Usuario técnico</span>
+            <div class="display" style="font-size:48px; font-weight:700; margin-top:16px;">Martín Gómez</div>
+            <p class="body-m" style="margin-top:6px;">38 años · Electricista matriculado · Córdoba</p>
+          </div>
+        </div>
+
+        <div class="rule" style="margin:32px 0;"></div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:24px 36px;">
+          <div>
+            <div class="eyebrow">Objetivos</div>
+            <ul style="margin:14px 0 0 0; padding:0; list-style:none; display:flex; flex-direction:column; gap:6px;">
+              <li class="body-m" style="color:var(--black);">→ Encontrar productos rápido.</li>
+              <li class="body-m" style="color:var(--black);">→ Cotizar tableros a medida.</li>
+              <li class="body-m" style="color:var(--black);">→ Resolver consultas en obra.</li>
+            </ul>
+          </div>
+          <div>
+            <div class="eyebrow">Frustraciones</div>
+            <ul style="margin:14px 0 0 0; padding:0; list-style:none; display:flex; flex-direction:column; gap:6px;">
+              <li class="body-m" style="color:var(--black);">→ Fichas confusas.</li>
+              <li class="body-m" style="color:var(--black);">→ Tiempos de respuesta.</li>
+              <li class="body-m" style="color:var(--black);">→ Sitios desordenados.</li>
+            </ul>
+          </div>
+          <div>
+            <div class="eyebrow">Motivaciones</div>
+            <ul style="margin:14px 0 0 0; padding:0; list-style:none; display:flex; flex-direction:column; gap:6px;">
+              <li class="body-m" style="color:var(--black);">→ Eficiencia.</li>
+              <li class="body-m" style="color:var(--black);">→ Precisión técnica.</li>
+              <li class="body-m" style="color:var(--black);">→ Confianza en el proveedor.</li>
+            </ul>
+          </div>
+          <div>
+            <div class="eyebrow">Necesidades</div>
+            <ul style="margin:14px 0 0 0; padding:0; list-style:none; display:flex; flex-direction:column; gap:6px;">
+              <li class="body-m" style="color:var(--black);">→ Datasheets accesibles.</li>
+              <li class="body-m" style="color:var(--black);">→ Contacto directo.</li>
+              <li class="body-m" style="color:var(--black);">→ Filtrado por especificación.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="rule" style="margin:32px 0;"></div>
+
+        <div style="display:flex; gap:14px; align-items:center;">
+          <div class="eyebrow">Dispositivos</div>
+          <div class="chip">Mobile · 70%</div>
+          <div class="chip">Desktop · 30%</div>
+        </div>
+      </div>
+
+      <!-- Laura -->
+      <div class="card paper" style="padding:48px;">
+        <div style="display:flex; gap:28px; align-items:center;">
+          <div style="width:120px; height:120px; border-radius:50%; flex-shrink:0; overflow:hidden;">
+            <svg viewBox="0 0 100 100" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="50" cy="50" r="50" fill="#1D1D1B"/>
+              <circle cx="50" cy="40" r="14" fill="#F18700"/>
+              <path d="M22 92 Q22 64 50 64 Q78 64 78 92 Z" fill="#F18700"/>
+              <path d="M36 28 Q30 38 36 50 Q44 40 50 40 Q56 40 64 50 Q70 38 64 28 Q50 22 36 28 Z" fill="#F18700"/>
+            </svg>
+          </div>
+          <div>
+            <span class="chip dark">Usuario no técnico</span>
+            <div class="display" style="font-size:48px; font-weight:700; margin-top:16px;">Laura Fernández</div>
+            <p class="body-m" style="margin-top:6px;">45 años · Jefa de proyecto en pyme · Rosario</p>
+          </div>
+        </div>
+
+        <div class="rule" style="margin:32px 0; background:var(--line-strong);"></div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:24px 36px;">
+          <div>
+            <div class="eyebrow">Objetivos</div>
+            <ul style="margin:14px 0 0 0; padding:0; list-style:none; display:flex; flex-direction:column; gap:6px;">
+              <li class="body-m" style="color:var(--black);">→ Consultar un producto eléctrico.</li>
+              <li class="body-m" style="color:var(--black);">→ Resolver problema eléctrico.</li>
+              <li class="body-m" style="color:var(--black);">→ Validar al proveedor.</li>
+            </ul>
+          </div>
+          <div>
+            <div class="eyebrow">Frustraciones</div>
+            <ul style="margin:14px 0 0 0; padding:0; list-style:none; display:flex; flex-direction:column; gap:6px;">
+              <li class="body-m" style="color:var(--black);">→ Lenguaje muy técnico.</li>
+              <li class="body-m" style="color:var(--black);">→ Falta de casos de referencia.</li>
+              <li class="body-m" style="color:var(--black);">→ No sabe qué pedir.</li>
+            </ul>
+          </div>
+          <div>
+            <div class="eyebrow">Motivaciones</div>
+            <ul style="margin:14px 0 0 0; padding:0; list-style:none; display:flex; flex-direction:column; gap:6px;">
+              <li class="body-m" style="color:var(--black);">→ Sentirse acompañada.</li>
+              <li class="body-m" style="color:var(--black);">→ Confianza en la marca.</li>
+              <li class="body-m" style="color:var(--black);">→ Resolver sin fricción.</li>
+            </ul>
+          </div>
+          <div>
+            <div class="eyebrow">Necesidades</div>
+            <ul style="margin:14px 0 0 0; padding:0; list-style:none; display:flex; flex-direction:column; gap:6px;">
+              <li class="body-m" style="color:var(--black);">→ Explicaciones claras.</li>
+              <li class="body-m" style="color:var(--black);">→ Casos y testimonios.</li>
+              <li class="body-m" style="color:var(--black);">→ WhatsApp directo.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="rule" style="margin:32px 0; background:var(--line-strong);"></div>
+
+        <div style="display:flex; gap:14px; align-items:center;">
+          <div class="eyebrow">Dispositivos</div>
+          <div class="chip">Desktop · 65%</div>
+          <div class="chip">Mobile · 35%</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- =========================================================
+     JOURNEY MAP
+     ========================================================= -->
+<section class="block paper" data-screen-label="12 Journey Maps">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-num">07 / Journey</div>
+        <h2 class="sec-title" style="margin-top:18px;">Dónde sienten <span class="orange">fricción</span>.</h2>
+      </div>
+    </div>
+
+    <p class="lede">
+      Recorrido completo de ambos usuarios cruzado contra emociones, acciones y oportunidades.
+      El pico de fricción aparece —en ambos perfiles— al momento del contacto.
+    </p>
+
+    <div style="margin-top:80px; border-top:1px solid var(--line-strong); overflow:hidden;">
+      <!-- header row -->
+      <div style="display:grid; grid-template-columns:200px repeat(5,1fr); background:#fff; border-bottom:1px solid var(--line-strong);">
+        <div style="padding:18px 20px;"><div class="eyebrow">Etapa</div></div>
+        <div style="padding:18px 20px;"><div class="display h-4">01 · Descubrir</div></div>
+        <div style="padding:18px 20px;"><div class="display h-4">02 · Explorar</div></div>
+        <div style="padding:18px 20px;"><div class="display h-4">03 · Comparar</div></div>
+        <div style="padding:18px 20px;"><div class="display h-4">04 · Consultar</div></div>
+        <div style="padding:18px 20px;"><div class="display h-4">05 · Decisión</div></div>
+      </div>
+      <!-- Martín -->
+      <div style="display:grid; grid-template-columns:200px repeat(5,1fr); background:#fff; border-bottom:1px solid var(--line);">
+        <div style="padding:24px 20px; border-right:1px solid var(--line);"><span class="tag" style="font-size:10px; padding:4px 10px;">Martín</span><div class="display h-4" style="margin-top:10px;">Técnico</div></div>
+        <div style="padding:24px 20px; border-right:1px solid var(--line);"><div class="body-s" style="color:var(--black);"><strong>Busca un componente puntual en Google.</strong></div><div style="margin-top:14px; height:6px; background:#e6e4df; border-radius:3px; position:relative;"><div style="position:absolute; left:55%; top:-6px; width:14px; height:14px; background:var(--orange); border-radius:50%;"></div></div><div class="body-s" style="margin-top:18px;">😐 Neutral</div></div>
+        <div style="padding:24px 20px; border-right:1px solid var(--line);"><div class="body-s" style="color:var(--black);"><strong>Llega al sitio y revisa el catálogo.</strong></div><div style="margin-top:14px; height:6px; background:#e6e4df; border-radius:3px; position:relative;"><div style="position:absolute; left:40%; top:-6px; width:14px; height:14px; background:var(--orange); border-radius:50%;"></div></div><div class="body-s" style="margin-top:18px;">🙁 Confuso</div></div>
+        <div style="padding:24px 20px; border-right:1px solid var(--line);"><div class="body-s" style="color:var(--black);"><strong>Compara con la competencia.</strong></div><div style="margin-top:14px; height:6px; background:#e6e4df; border-radius:3px; position:relative;"><div style="position:absolute; left:25%; top:-6px; width:14px; height:14px; background:var(--orange); border-radius:50%;"></div></div><div class="body-s" style="margin-top:18px;">😣 Frustrado</div></div>
+        <div style="padding:24px 20px; border-right:1px solid var(--line);"><div class="body-s" style="color:var(--black);"><strong>Intenta contactar para confirmar stock.</strong></div><div style="margin-top:14px; height:6px; background:#e6e4df; border-radius:3px; position:relative;"><div style="position:absolute; left:18%; top:-6px; width:14px; height:14px; background:var(--orange); border-radius:50%;"></div></div><div class="body-s" style="margin-top:18px;">😡 Punto crítico</div></div>
+        <div style="padding:24px 20px;"><div class="body-s" style="color:var(--black);"><strong>Decide al recibir respuesta.</strong></div><div style="margin-top:14px; height:6px; background:#e6e4df; border-radius:3px; position:relative;"><div style="position:absolute; left:70%; top:-6px; width:14px; height:14px; background:var(--orange); border-radius:50%;"></div></div><div class="body-s" style="margin-top:18px;">🙂 Aliviado</div></div>
+      </div>
+      <!-- Laura -->
+      <div style="display:grid; grid-template-columns:200px repeat(5,1fr); background:#fff; border-bottom:1px solid var(--line);">
+        <div style="padding:24px 20px; border-right:1px solid var(--line);"><span class="chip dark" style="font-size:10px; padding:4px 10px;">Laura</span><div class="display h-4" style="margin-top:10px;">No técnica</div></div>
+        <div style="padding:24px 20px; border-right:1px solid var(--line);"><div class="body-s" style="color:var(--black);"><strong>Recibe pedido interno.</strong></div><div style="margin-top:14px; height:6px; background:#e6e4df; border-radius:3px; position:relative;"><div style="position:absolute; left:50%; top:-6px; width:14px; height:14px; background:var(--black); border-radius:50%;"></div></div><div class="body-s" style="margin-top:18px;">😐 Neutral</div></div>
+        <div style="padding:24px 20px; border-right:1px solid var(--line);"><div class="body-s" style="color:var(--black);"><strong>Busca proveedores y revisa el sitio.</strong></div><div style="margin-top:14px; height:6px; background:#e6e4df; border-radius:3px; position:relative;"><div style="position:absolute; left:30%; top:-6px; width:14px; height:14px; background:var(--black); border-radius:50%;"></div></div><div class="body-s" style="margin-top:18px;">😕 Insegura</div></div>
+        <div style="padding:24px 20px; border-right:1px solid var(--line);"><div class="body-s" style="color:var(--black);"><strong>Lee qué ofrece la empresa.</strong></div><div style="margin-top:14px; height:6px; background:#e6e4df; border-radius:3px; position:relative;"><div style="position:absolute; left:22%; top:-6px; width:14px; height:14px; background:var(--black); border-radius:50%;"></div></div><div class="body-s" style="margin-top:18px;">😣 No entiende</div></div>
+        <div style="padding:24px 20px; border-right:1px solid var(--line);"><div class="body-s" style="color:var(--black);"><strong>Necesita asesoramiento humano.</strong></div><div style="margin-top:14px; height:6px; background:#e6e4df; border-radius:3px; position:relative;"><div style="position:absolute; left:15%; top:-6px; width:14px; height:14px; background:var(--black); border-radius:50%;"></div></div><div class="body-s" style="margin-top:18px;">😡 Punto crítico</div></div>
+        <div style="padding:24px 20px;"><div class="body-s" style="color:var(--black);"><strong>Recibe propuesta y avanza.</strong></div><div style="margin-top:14px; height:6px; background:#e6e4df; border-radius:3px; position:relative;"><div style="position:absolute; left:65%; top:-6px; width:14px; height:14px; background:var(--black); border-radius:50%;"></div></div><div class="body-s" style="margin-top:18px;">😀 Confiada</div></div>
+      </div>
+      <!-- Opportunities -->
+      <div style="display:grid; grid-template-columns:200px repeat(5,1fr); background:#1D1D1B; color:#fff;">
+        <div style="padding:24px 20px; border-right:1px solid #2a2a28;"><div class="eyebrow" style="color:var(--orange);">Oportunidades</div></div>
+        <div style="padding:24px 20px; border-right:1px solid #2a2a28;"><div class="body-s" style="color:#e6e4de;">SEO técnico claro por categoría.</div></div>
+        <div style="padding:24px 20px; border-right:1px solid #2a2a28;"><div class="body-s" style="color:#e6e4de;">Home con accesos por intención.</div></div>
+        <div style="padding:24px 20px; border-right:1px solid #2a2a28;"><div class="body-s" style="color:#e6e4de;">Fichas con jerarquía clara.</div></div>
+        <div style="padding:24px 20px; border-right:1px solid #2a2a28;"><div class="body-s" style="color:var(--orange);"><strong>WhatsApp contextual + form rápido.</strong></div></div>
+        <div style="padding:24px 20px;"><div class="body-s" style="color:#e6e4de;">Confirmación clara y compromiso visible.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- =========================================================
+     MAPEO DE NECESIDADES
+     ========================================================= -->
+<section class="block white" data-screen-label="13 Mapeo de necesidades">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-num">08 / Necesidades</div>
+        <h2 class="sec-title" style="margin-top:18px;">Del dolor a la <span class="orange">hipótesis</span>.</h2>
+      </div>
+    </div>
+
+    <p class="lede">
+      Cada punto de dolor identificado se traduce en una hipótesis de solución de diseño verificable
+      con métricas concretas. Cinco rutas claras de mejora.
+    </p>
+
+    <div style="margin-top:80px; border-top:1px solid var(--line-strong);">
+      <div style="display:grid; grid-template-columns:1fr 1.1fr 1.2fr 1.4fr; background:var(--paper); border-bottom:1px solid var(--line-strong);">
+        <div style="padding:20px 24px;"><div class="eyebrow">Objetivo</div></div>
+        <div style="padding:20px 24px;"><div class="eyebrow">Necesidad</div></div>
+        <div style="padding:20px 24px;"><div class="eyebrow">Punto de dolor</div></div>
+        <div style="padding:20px 24px;"><div class="eyebrow">Hipótesis de solución</div></div>
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1.1fr 1.2fr 1.4fr; border-bottom:1px solid var(--line);">
+        <div style="padding:28px 24px;"><div class="display h-4">Encontrar producto</div></div>
+        <div style="padding:28px 24px;"><div class="body-m" style="color:var(--black);">Buscar y filtrar rápidamente.</div></div>
+        <div style="padding:28px 24px;"><div class="body-m" style="color:var(--black);">Catálogo plano, sin categorías claras.</div></div>
+        <div style="padding:28px 24px; background:#fff8ed;"><div class="body-m" style="color:var(--black);"><strong>Reestructurar AI</strong> + buscador prominente + tarjetas con jerarquía.</div></div>
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1.1fr 1.2fr 1.4fr; border-bottom:1px solid var(--line);">
+        <div style="padding:28px 24px;"><div class="display h-4">Cotizar tablero</div></div>
+        <div style="padding:28px 24px;"><div class="body-m" style="color:var(--black);">Pedir presupuesto sin fricción.</div></div>
+        <div style="padding:28px 24px;"><div class="body-m" style="color:var(--black);">No hay flujo de contacto contextual.</div></div>
+        <div style="padding:28px 24px; background:#fff8ed;"><div class="body-m" style="color:var(--black);"><strong>Flujo dedicado</strong> Tableros → Solicitar → WhatsApp con pre-mensaje.</div></div>
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1.1fr 1.2fr 1.4fr; border-bottom:1px solid var(--line);">
+        <div style="padding:28px 24px;"><div class="display h-4">Entender la oferta</div></div>
+        <div style="padding:28px 24px;"><div class="body-m" style="color:var(--black);">Comprender qué hace la empresa.</div></div>
+        <div style="padding:28px 24px;"><div class="body-m" style="color:var(--black);">Información dispersa entre secciones.</div></div>
+        <div style="padding:28px 24px; background:#fff8ed;"><div class="body-m" style="color:var(--black);"><strong>Home narrativa</strong> separando servicios y productos con lenguaje claro.</div></div>
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1.1fr 1.2fr 1.4fr; border-bottom:1px solid var(--line);">
+        <div style="padding:28px 24px;"><div class="display h-4">Confiar en PDG</div></div>
+        <div style="padding:28px 24px;"><div class="body-m" style="color:var(--black);">Validar credibilidad rápidamente.</div></div>
+        <div style="padding:28px 24px;"><div class="body-m" style="color:var(--black);">Sin casos, sin clientes, sin pruebas.</div></div>
+        <div style="padding:28px 24px; background:#fff8ed;"><div class="body-m" style="color:var(--black);"><strong>Sección de proyectos</strong> + logos de clientes + datos verificables.</div></div>
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1.1fr 1.2fr 1.4fr; border-bottom:1px solid var(--line);">
+        <div style="padding:28px 24px;"><div class="display h-4">Contactar fácil</div></div>
+        <div style="padding:28px 24px;"><div class="body-m" style="color:var(--black);">Llegar a una persona en segundos.</div></div>
+        <div style="padding:28px 24px;"><div class="body-m" style="color:var(--black);">WhatsApp aislado, formularios largos.</div></div>
+        <div style="padding:28px 24px; background:#fff8ed;"><div class="body-m" style="color:var(--black);"><strong>CTA persistente</strong> + form corto + WhatsApp como acción primaria.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- =========================================================
+     INFORMATION ARCHITECTURE
+     ========================================================= -->
+<section class="block paper" data-screen-label="14 Arquitectura de información">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-num">09 / Arquitectura</div>
+        <h2 class="sec-title" style="margin-top:18px;">Construida con <span class="orange">usuarios</span>.</h2>
+      </div>
+    </div>
+
+    <p class="lede">
+      Card sorting cerrado + dendrograma jerárquico para validar las categorías antes de
+      bajar al wireframe. El método reveló un solapamiento conceptual que se resolvió en el sitemap final.
+    </p>
+
+    <!-- Card sorting matrix -->
+    <div style="margin-top:96px;">
+      <div class="sec-kicker">01 — Card sorting cerrado</div>
+      <h3 class="display h-3">Matriz de coincidencia por card.</h3>
+      <p class="body-m" style="margin-top:14px; max-width:760px;">20 cards en 6 categorías predefinidas. Cada celda muestra el % de participantes que asoció esa card con esa categoría.</p>
+      <div class="frame contain" style="margin-top:48px; aspect-ratio:16/10; background:#fff;">
+        <img src="img/cardsorting-matrix.jpg" alt="Matriz de resultados del card sorting cerrado"/>
+      </div>
+    </div>
+
+    <!-- Dendrograma -->
+    <div style="margin-top:120px;">
+      <div class="sec-kicker">02 — Dendrograma de jerarquía</div>
+      <h3 class="display h-3">Cinco clusters principales.</h3>
+      <p class="body-m" style="margin-top:14px; max-width:760px;">Productos e Información sobre tableros (100%), Contacto (86–100%), Institucional (57%) e Inicio (29–57%).</p>
+      <div class="frame contain" style="margin-top:48px; aspect-ratio:16/10; background:#fff;">
+        <img src="img/dendrograma.png" alt="Dendrograma de jerarquía del card sorting"/>
+      </div>
+    </div>
+
+    <!-- Sitemap final -->
+    <div style="margin-top:120px;">
+      <div class="sec-kicker">03 — Sitemap final</div>
+      <h3 class="display h-3">La estructura validada.</h3>
+      <div class="card dark" style="margin-top:48px; padding:64px;">
+        <div style="display:flex; justify-content:center;">
+          <div style="padding:14px 32px; background:var(--orange); color:#1D1D1B; font-family:var(--display); font-weight:700; font-size:24px;">INICIO</div>
+        </div>
+        <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-top:48px;">
+          <div style="text-align:center; padding:14px 8px; background:#1f1f1d; border:1px solid #2a2a28; font-family:var(--mono); font-size:12px; text-transform:uppercase; letter-spacing:.08em; line-height:1.3;">Quiénes somos</div>
+          <div style="text-align:center; padding:14px 8px; background:#1f1f1d; border:1px solid #2a2a28; font-family:var(--mono); font-size:12px; text-transform:uppercase; letter-spacing:.08em; line-height:1.3;">Tableros industriales</div>
+          <div style="text-align:center; padding:14px 8px; background:#1f1f1d; border:1px solid #2a2a28; font-family:var(--mono); font-size:12px; text-transform:uppercase; letter-spacing:.08em; line-height:1.3;">Productos</div>
+          <div style="text-align:center; padding:14px 8px; background:#1f1f1d; border:1px solid #2a2a28; font-family:var(--mono); font-size:12px; text-transform:uppercase; letter-spacing:.08em; line-height:1.3;">Contactanos</div>
+        </div>
+        <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-top:18px;">
+          <div style="display:flex; flex-direction:column; gap:6px;">
+            <div style="padding:10px 14px; background:#161614; border-left:3px solid var(--orange); font-size:13px;">Info. empresa</div>
+            <div style="padding:10px 14px; background:#161614; border-left:3px solid var(--orange); font-size:13px;">Proceso de trabajo</div>
+            <div style="padding:10px 14px; background:#161614; border-left:3px solid var(--orange); font-size:13px;">Proyectos realizados</div>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:6px;">
+            <div style="padding:10px 14px; background:#161614; font-size:13px;">Info. tableros industriales</div>
+            <div style="padding:10px 14px; background:#161614; font-size:13px;">Solicitar presupuesto</div>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:6px;">
+            <div style="padding:10px 14px; background:#161614; border-left:3px solid var(--orange); font-size:13px;">Acceso al e-commerce ↗</div>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:6px;">
+            <div style="padding:10px 14px; background:#161614; font-size:13px;">Formulario</div>
+            <div style="padding:10px 14px; background:#161614; font-size:13px;">WhatsApp</div>
+            <div style="padding:10px 14px; background:#161614; font-size:13px;">Horarios</div>
+            <div style="padding:10px 14px; background:#161614; font-size:13px;">Asesoría técnica</div>
+            <div style="padding:10px 14px; background:#161614; font-size:13px;">Ubicación</div>
+          </div>
+        </div>
+        <div style="margin-top:36px; padding:18px 24px; background:#1f1f1d; border-left:3px solid var(--orange);">
+          <div class="eyebrow" style="color:var(--orange);">Decisión clave</div>
+          <p class="body-m" style="color:#e6e4de; margin-top:8px;">La categoría "Presentación de la empresa" fue absorbida por "Quiénes somos" al confirmarse el solapamiento conceptual en el dendrograma.</p>
+        </div>
+        <div style="margin-top:18px; padding:18px 24px; background:#1f1f1d; border-left:3px solid var(--orange);">
+          <div class="eyebrow" style="color:var(--orange);">Sobre "Productos"</div>
+          <p class="body-m" style="color:#e6e4de; margin-top:8px;">Se descartó listar el catálogo dentro del sitio para no sobrecargarlo con funcionalidades que obstaculizarían al usuario. En su lugar, la sección contiene un único botón que enlaza al <strong style="color:#fff;">e-commerce externo</strong>, dejando la web institucional liviana y enfocada en la conversión por consulta.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- =========================================================
+     USER FLOWS
+     ========================================================= -->
+<section class="block white" data-screen-label="15 User flows">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-num">10 / Flujos</div>
+        <h2 class="sec-title" style="margin-top:18px;">Caminos cortos a <span class="orange">la consulta</span>.</h2>
+      </div>
+    </div>
+
+    <p class="lede">
+      Dos flujos críticos diseñados con un único objetivo: cerrar la consulta. Cada paso intermedio
+      reduce fricción y reafirma la decisión del usuario.
+    </p>
+
+    <!-- FLOW 1 -->
+    <div style="margin-top:96px;">
+      <div style="display:flex; align-items:baseline; gap:24px;">
+        <span class="tag">Flujo 01</span>
+        <div class="display h-3">Solicitar presupuesto de un tablero.</div>
+      </div>
+      <div style="display:grid; grid-template-columns:repeat(15,1fr); gap:6px; margin-top:48px; align-items:center;">
+        <div class="card" style="padding:14px 8px; text-align:center;"><div class="eyebrow">01</div><div class="display h-4" style="margin-top:6px; font-size:15px; line-height:1.15;">Inicio</div></div>
+        <div style="text-align:center; color:var(--orange); font-family:var(--mono); font-size:18px;">→</div>
+        <div class="card" style="padding:14px 8px; text-align:center;"><div class="eyebrow">02</div><div class="display h-4" style="margin-top:6px; font-size:15px; line-height:1.15;">Tableros industriales</div></div>
+        <div style="text-align:center; color:var(--orange); font-family:var(--mono); font-size:18px;">→</div>
+        <div class="card" style="padding:14px 8px; text-align:center;"><div class="eyebrow">03</div><div class="display h-4" style="margin-top:6px; font-size:15px; line-height:1.15;">Info del servicio</div></div>
+        <div style="text-align:center; color:var(--orange); font-family:var(--mono); font-size:18px;">→</div>
+        <div class="card" style="padding:14px 8px; text-align:center;"><div class="eyebrow">04</div><div class="display h-4" style="margin-top:6px; font-size:15px; line-height:1.15;">Beneficios y proyectos</div></div>
+        <div style="text-align:center; color:var(--orange); font-family:var(--mono); font-size:18px;">→</div>
+        <div class="card" style="padding:14px 8px; text-align:center; background:#fff8ed;"><div class="eyebrow">05</div><div class="display h-4" style="margin-top:6px; font-size:15px; line-height:1.15;">Solicitar presupuesto</div></div>
+        <div style="text-align:center; color:var(--orange); font-family:var(--mono); font-size:18px;">→</div>
+        <div class="card" style="padding:14px 8px; text-align:center;"><div class="eyebrow">06</div><div class="display h-4" style="margin-top:6px; font-size:15px; line-height:1.15;">WhatsApp o form</div></div>
+        <div style="text-align:center; color:var(--orange); font-family:var(--mono); font-size:18px;">→</div>
+        <div class="card" style="padding:14px 8px; text-align:center; background:var(--orange);"><div class="eyebrow" style="color:#1D1D1B;">07</div><div class="display h-4" style="margin-top:6px; font-size:15px; line-height:1.15; color:#1D1D1B;">Envía consulta</div></div>
+        <div style="text-align:center; color:var(--orange); font-family:var(--mono); font-size:18px;">→</div>
+        <div class="card" style="padding:14px 8px; text-align:center; background:var(--black); color:#fff;"><div class="eyebrow" style="color:var(--orange);">08</div><div class="display h-4" style="margin-top:6px; font-size:15px; line-height:1.15; color:#fff;">Fin</div></div>
+      </div>
+    </div>
+
+    <div class="rule" style="margin:80px 0;"></div>
+
+    <!-- FLOW 2 -->
+    <div>
+      <div style="display:flex; align-items:baseline; gap:24px;">
+        <span class="chip dark">Flujo 02</span>
+        <div class="display h-3">Consultar un producto vía WhatsApp.</div>
+      </div>
+      <div style="display:grid; grid-template-columns:repeat(11,1fr); gap:8px; margin-top:48px; align-items:center;">
+        <div class="card" style="padding:18px 12px; text-align:center;"><div class="eyebrow">01</div><div class="display h-4" style="margin-top:6px; font-size:17px;">Inicio</div></div>
+        <div style="text-align:center; color:var(--orange); font-family:var(--mono); font-size:20px;">→</div>
+        <div class="card" style="padding:18px 12px; text-align:center;"><div class="eyebrow">02</div><div class="display h-4" style="margin-top:6px; font-size:17px;">Info de la empresa</div></div>
+        <div style="text-align:center; color:var(--orange); font-family:var(--mono); font-size:20px;">→</div>
+        <div class="card" style="padding:18px 12px; text-align:center;"><div class="eyebrow">03</div><div class="display h-4" style="margin-top:6px; font-size:17px;">Explora categorías</div></div>
+        <div style="text-align:center; color:var(--orange); font-family:var(--mono); font-size:20px;">→</div>
+        <div class="card" style="padding:18px 12px; text-align:center; background:#fff8ed;"><div class="eyebrow">04</div><div class="display h-4" style="margin-top:6px; font-size:17px;">Contacto WhatsApp</div></div>
+        <div style="text-align:center; color:var(--orange); font-family:var(--mono); font-size:20px;">→</div>
+        <div class="card" style="padding:18px 12px; text-align:center; background:var(--orange);"><div class="eyebrow" style="color:#1D1D1B;">05</div><div class="display h-4" style="margin-top:6px; font-size:17px; color:#1D1D1B;">Envía consulta</div></div>
+        <div style="text-align:center; color:var(--orange); font-family:var(--mono); font-size:20px;">→</div>
+        <div class="card" style="padding:18px 12px; text-align:center; background:var(--black); color:#fff;"><div class="eyebrow" style="color:var(--orange);">06</div><div class="display h-4" style="margin-top:6px; font-size:17px; color:#fff;">Fin</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- =========================================================
+     WIREFRAMES
+     ========================================================= -->
+<section class="block paper" data-screen-label="16 Wireframes">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-num">11 / Wireframes</div>
+        <h2 class="sec-title" style="margin-top:18px;">Estructura antes <span class="orange">que estilo</span>.</h2>
+      </div>
+    </div>
+
+    <p class="lede">
+      Validar la lógica primero. De los trazos en papel a la grilla digital — sin distracciones visuales,
+      solo jerarquía y orden de contenido.
+    </p>
+
+    <!-- LO-FI -->
+    <div style="margin-top:96px;">
+      <div style="display:flex; gap:18px; align-items:center;">
+        <span class="chip">Lo-fi</span>
+        <div class="display h-3">Baja fidelidad — sketches en papel.</div>
+      </div>
+      <div class="grid-4" style="margin-top:48px;">
+        <div class="frame" style="aspect-ratio:4/3; background:#fafaf8;"><img src="img/wf-lo-1.jpeg" alt="Wireframe lo-fi 1"/></div>
+        <div class="frame" style="aspect-ratio:4/3; background:#fafaf8;"><img src="img/wf-lo-2.jpeg" alt="Wireframe lo-fi 2"/></div>
+        <div class="frame" style="aspect-ratio:4/3; background:#fafaf8;"><img src="img/wf-lo-3.jpeg" alt="Wireframe lo-fi 3"/></div>
+        <div class="frame" style="aspect-ratio:4/3; background:#fafaf8;"><img src="img/wf-lo-4.jpeg" alt="Wireframe lo-fi 4"/></div>
+      </div>
+    </div>
+
+    <!-- MID-FI -->
+    <div style="margin-top:96px;">
+      <div style="display:flex; gap:18px; align-items:center;">
+        <span class="chip orange">Mid-fi</span>
+        <div class="display h-3">Media fidelidad — grilla y componentes.</div>
+      </div>
+      <div class="grid-4" style="margin-top:48px;">
+        <div class="frame contain" style="aspect-ratio:4/3;"><img src="img/wf-mid-1.png" alt="Wireframe mid-fi 1"/></div>
+        <div class="frame contain" style="aspect-ratio:4/3;"><img src="img/wf-mid-2.png" alt="Wireframe mid-fi 2"/></div>
+        <div class="frame contain" style="aspect-ratio:4/3;"><img src="img/wf-mid-3.png" alt="Wireframe mid-fi 3"/></div>
+        <div class="frame contain" style="aspect-ratio:4/3;"><img src="img/wf-mid-4.png" alt="Wireframe mid-fi 4"/></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- =========================================================
+     DESIGN EVOLUTION
+     ========================================================= -->
+<section class="block white" data-screen-label="17 Evolución del diseño">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-num">12 / Evolución</div>
+        <h2 class="sec-title" style="margin-top:18px;">De boceto <span class="orange">a producto</span>.</h2>
+      </div>
+    </div>
+
+    <p class="lede">
+      La forma cambió, la lógica permaneció. Tres etapas del mismo flujo: estructura, sistema y
+      capa visual final con marca, fotografía y microcopy.
+    </p>
+
+    <div class="grid-3" style="margin-top:80px; align-items:start;">
+      <div>
+        <span class="chip">Low fidelity</span>
+        <div class="frame" style="margin-top:24px; aspect-ratio:4/3.4; background:#fafaf8;">
+          <img src="img/wf-lo-4.jpeg" alt="Lo-fi home"/>
+        </div>
+      </div>
+      <div>
+        <span class="chip">Mid fidelity</span>
+        <div class="frame contain" style="margin-top:24px; aspect-ratio:4/3.4;">
+          <img src="img/wf-mid-1.png" alt="Mid-fi home"/>
+        </div>
+      </div>
+      <div>
+        <span class="chip orange">High fidelity</span>
+        <div class="device-desktop" style="margin-top:24px; aspect-ratio:4/3.4;">
+          <div class="browserbar"><span class="d"></span><span class="d"></span><span class="d"></span></div>
+          <img src="img/cover-desktop.png" alt="Hi-fi home" style="width:100%; height:calc(100% - 36px); object-fit:cover; object-position:top center;"/>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- =========================================================
+     MOCKUPS — FULL BLEED HERO
+     ========================================================= -->
+<section class="block dark" data-screen-label="18 Mockup Hero" id="mockups">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-num">13 / Mockups</div>
+        <h2 class="sec-title" style="margin-top:18px; color:#fff;">Composición editorial <span class="orange">de portfolio</span>.</h2>
+      </div>
+      <div class="nl" style="text-align:right; max-width:280px; color:#9a9a96;">Desktop + mobile · Sistema completo</div>
+    </div>
+
+    <p class="lede" style="color:#d6d4cf;">
+      Cinco pantallas representativas del nuevo sistema: Home, Tableros con casos destacados,
+      Quiénes somos y Contacto. Cada una habla del mismo lenguaje sin perder la identidad técnica.
+    </p>
+
+    <!-- Big home hero mockup -->
+    <div class="device-desktop" style="margin-top:96px; aspect-ratio:16/9.6;">
+      <div class="browserbar"><span class="d"></span><span class="d"></span><span class="d"></span><span class="url">pdgindustrial.com.ar</span></div>
+      <img src="img/cover-desktop.png" alt="Home — Desktop final" style="width:100%; height:calc(100% - 36px); object-fit:cover; object-position:top center;"/>
+    </div>
+
+    <p class="body-m" style="margin-top:32px; color:#9a9a96; max-width:880px;">
+      <strong style="color:#fff;">Home rediseñada.</strong> Hero con foto industrial real, jerarquía tipográfica clara,
+      indicadores técnicos en vivo (TABLERO 04A · 380V · PLC S7-1500) y métricas de la empresa.
+    </p>
+  </div>
+</section>
+
+
+<!-- =========================================================
+     MOCKUPS — MORE SCREENS
+     ========================================================= -->
+<section class="block dark tight" data-screen-label="19 Mockups extra" style="padding-top:0;">
+  <div class="wrap">
+    <!-- desktop CASOS -->
+    <div class="device-desktop" style="aspect-ratio:16/9.6;">
+      <div class="browserbar"><span class="d"></span><span class="d"></span><span class="d"></span><span class="url">pdgindustrial.com.ar/tableros</span></div>
+      <img src="img/mock-casos.png" alt="Casos destacados — Desktop" style="width:100%; height:calc(100% - 36px); object-fit:cover; object-position:top center;"/>
+    </div>
+    <p class="body-m" style="margin-top:32px; color:#9a9a96; max-width:880px;">
+      <strong style="color:#fff;">Casos destacados.</strong> Galería editorial con tableros reales etiquetados por industria
+      (Saneamiento, Salud, Agua potable). Genera prueba social inmediata.
+    </p>
+
+    <!-- mobile pair -->
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:48px; margin-top:120px; align-items:start;">
+      <div style="text-align:center;">
+        <span class="chip" style="border-color:#3a3a37; color:#fff;">Contacto · Mobile</span>
+        <div class="device-mobile" style="margin-top:24px; max-width:380px;">
+          <div class="notch"></div>
+          <img src="img/mock-contacto.jpeg" alt="Contacto — Mobile"/>
+        </div>
+      </div>
+      <div style="text-align:center;">
+        <span class="chip" style="border-color:#3a3a37; color:#fff;">Nosotros · Mobile</span>
+        <div class="device-mobile" style="margin-top:24px; max-width:380px;">
+          <div class="notch"></div>
+          <img src="img/mock-nosotros.jpeg" alt="Nosotros — Mobile"/>
+        </div>
+      </div>
+    </div>
+
+    <p class="body-m" style="margin-top:64px; color:#9a9a96; max-width:880px;">
+      <strong style="color:#fff;">Mobile-first donde importa.</strong> Contacto y Nosotros priorizan acción (WhatsApp directo + presupuesto)
+      y narrativa (impulsamos proyectos con energía y experiencia + sellos IEC 61439 · ISO 9001).
+    </p>
+  </div>
+</section>
+
+
+<!-- =========================================================
+     ACCESSIBILITY
+     ========================================================= -->
+<section class="block paper" data-screen-label="20 Accesibilidad">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-num">14 / Accesibilidad</div>
+        <h2 class="sec-title" style="margin-top:18px;">Sistema <span class="orange">accesible</span>.</h2>
+      </div>
+    </div>
+
+    <p class="lede">
+      Diseñado para que cualquier persona pueda usarlo en cualquier dispositivo.
+      Contraste verificado, tipografía legible y target sizes que funcionan en obra.
+    </p>
+
+    <div class="grid-3" style="margin-top:80px; align-items:start;">
+      <div class="card paper" style="padding:36px; background:#fff;">
+        <span class="kicker">Contraste</span>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:18px;">
+          <div style="padding:18px; background:var(--orange); color:#1D1D1B;">
+            <div class="display" style="font-size:32px; font-weight:700;">AAA</div>
+            <div class="nl" style="margin-top:6px;">Naranja · negro</div>
+            <div class="nl" style="margin-top:6px; color:#1D1D1B;">9.4 : 1</div>
+          </div>
+          <div style="padding:18px; background:#1D1D1B; color:#fff;">
+            <div class="display" style="font-size:32px; font-weight:700; color:var(--orange);">AA</div>
+            <div class="nl" style="margin-top:6px; color:#9a9a96;">Texto · fondo</div>
+            <div class="nl" style="margin-top:6px; color:#fff;">7.1 : 1</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="padding:36px;">
+        <span class="kicker">Sistema</span>
+        <div style="display:flex; flex-direction:column; gap:14px; margin-top:18px;">
+          <div style="display:flex; justify-content:space-between; border-bottom:1px solid var(--line); padding-bottom:10px;"><span class="body-m" style="color:var(--black);">Botón mínimo</span><span class="nl" style="color:var(--orange);">48 × 48 px</span></div>
+          <div style="display:flex; justify-content:space-between; border-bottom:1px solid var(--line); padding-bottom:10px;"><span class="body-m" style="color:var(--black);">Texto base</span><span class="nl" style="color:var(--orange);">16 px / 1.55</span></div>
+          <div style="display:flex; justify-content:space-between; border-bottom:1px solid var(--line); padding-bottom:10px;"><span class="body-m" style="color:var(--black);">Display</span><span class="nl" style="color:var(--orange);">3 niveles</span></div>
+          <div style="display:flex; justify-content:space-between;"><span class="body-m" style="color:var(--black);">Foco keyboard</span><span class="nl" style="color:var(--orange);">2px solid</span></div>
+        </div>
+      </div>
+
+      <div class="card dark" style="padding:36px;">
+        <span class="kicker" style="color:var(--orange);">Responsive</span>
+        <div style="display:flex; flex-direction:column; gap:10px; margin-top:18px;">
+          <div class="chip" style="border-color:#3a3a37; color:#fff; align-self:flex-start;">Mobile · 360</div>
+          <div class="chip" style="border-color:#3a3a37; color:#fff; align-self:flex-start;">Tablet · 768</div>
+          <div class="chip" style="border-color:#3a3a37; color:#fff; align-self:flex-start;">Desktop · 1440</div>
+        </div>
+        <p class="body-m" style="color:#b9b8b3; margin-top:18px;">Grilla fluida de 12 columnas, breakpoints alineados a Tailwind.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- =========================================================
+     CHAPTER 3 — REFLEXIÓN
+     ========================================================= -->
+<section class="chapter" data-screen-label="21 Chapter 03 — Reflexión" id="sintesis">
+  <div class="wrap">
+    <div style="display:grid; grid-template-columns:1fr 1.4fr; gap:120px; align-items:end;">
+      <div>
+        <div class="ch-num">03</div>
+        <div class="ch-eyebrow">Capítulo tres</div>
+        <div class="ch-title">Reflexión.</div>
+      </div>
+      <div>
+        <div class="ch-lede">
+          El cierre del proceso: aprendizajes, valor de la investigación y la relación entre
+          diseño, negocio y criterio profesional.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- =========================================================
+     REFLECTION
+     ========================================================= -->
+<section class="block dark" data-screen-label="23 Reflexión final" style="padding:200px 0;">
+  <div class="wrap">
+    <div style="display:grid; grid-template-columns:1.6fr 1fr; gap:80px; align-items:center;">
+      <div>
+        <div class="sec-num">15 / Reflexión final</div>
+        <p class="display" style="margin-top:32px; font-size:72px; line-height:1.1; font-weight:500; color:#fff;">
+          Este proyecto me permitió comprender que el verdadero valor del diseño UX/UI
+          <span style="color:var(--orange);">no está solo en la interfaz</span>, sino en la
+          capacidad de entender a las personas, interpretar sus necesidades y traducirlas en
+          <span style="color:var(--orange);">soluciones que generen impacto real</span> para el negocio.
+        </p>
+        <div style="display:flex; align-items:center; gap:24px; margin-top:64px; padding-top:36px; border-top:1px solid #2a2a28;">
+          <div style="width:64px; height:64px; border-radius:50%; background:var(--orange); display:flex; align-items:center; justify-content:center; font-family:var(--display); font-weight:700; color:#1D1D1B; font-size:20px;">FG</div>
+          <div>
+            <div class="display h-4" style="color:#fff;">Fabrizio Graziano Cardozo</div>
+            <p class="body-m" style="color:#9a9a96;">Diseñador UX/UI · Proyecto Final 2026</p>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="eyebrow">Aprendizajes</div>
+        <div style="display:flex; flex-direction:column; gap:24px; margin-top:24px;">
+          <div style="display:flex; gap:18px;"><span class="display" style="font-size:24px; color:var(--orange);">01</span><p class="body-m" style="color:#e6e4de;"><strong style="color:#fff;">La investigación</strong> sostiene cada decisión visual.</p></div>
+          <div style="display:flex; gap:18px;"><span class="display" style="font-size:24px; color:var(--orange);">02</span><p class="body-m" style="color:#e6e4de;"><strong style="color:#fff;">UX y negocio</strong> son dos caras del mismo problema.</p></div>
+          <div style="display:flex; gap:18px;"><span class="display" style="font-size:24px; color:var(--orange);">03</span><p class="body-m" style="color:#e6e4de;"><strong style="color:#fff;">La IA</strong> es una herramienta complementaria — no reemplaza el criterio.</p></div>
+          <div style="display:flex; gap:18px;"><span class="display" style="font-size:24px; color:var(--orange);">04</span><p class="body-m" style="color:#e6e4de;"><strong style="color:#fff;">La claridad</strong> es la forma más sofisticada de diseño.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     FINAL CLOSING — full-bleed orange
+     ========================================================= -->
+<section style="background:var(--orange); padding:200px var(--gutter); text-align:center;" data-screen-label="24 Cierre">
+  <div class="nl" style="color:#1D1D1B;">Cierre del proyecto</div>
+  <h2 class="display" style="margin-top:24px; font-size:180px; line-height:0.95; letter-spacing:-0.04em; color:#1D1D1B; max-width:1200px; margin-left:auto; margin-right:auto;">
+    Diseñar es tomar decisiones con fundamento.
+  </h2>
+</section>
+
+
+<!-- =========================================================
+     FOOTER
+     ========================================================= -->
+<footer data-screen-label="25 Credits">
+  <div class="wrap">
+    <div class="eyebrow" style="color:#9a9a96;">Gracias por llegar hasta acá.</div>
+    <h3>¿Trabajamos juntos?</h3>
+    <p class="signoff">
+      Si te interesa el proceso o querés conversar sobre proyectos UX/UI orientados a la conversión,
+      escribime — siempre es buen momento para pensar producto desde el usuario.
+    </p>
+
+    <div class="meta">
+      <div><div class="k">Diseñador</div><div class="v">Fabrizio Graziano Cardozo</div></div>
+      <div><div class="k">Rol</div><div class="v">UX/UI End-to-end</div></div>
+      <div><div class="k">Herramientas</div><div class="v">Figma · Notion · OptimalSort</div></div>
+      <div><div class="k">Año</div><div class="v">2026</div></div>
+    </div>
+
+    <div class="legal">
+      <div>© 2026 PDG Industrial — Caso de estudio académico</div>
+      <div>Córdoba, AR</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Smooth scroll for in-page links
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const id = a.getAttribute('href').slice(1);
+      const el = document.getElementById(id);
+      if (el) { e.preventDefault(); window.scrollTo({ top: el.offsetTop - 40, behavior: 'smooth' }); }
+    });
+  });
+</script>
+
+</body>
+</html>
